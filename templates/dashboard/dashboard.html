@@ -4,23 +4,122 @@
 
 <div class="container py-5">
 
-    <h2>
+    <div class="d-flex justify-content-between align-items-center mb-4">
 
-        Welcome,
+        <div>
 
-        {{ request.user.first_name }}
+            <h2 class="fw-bold">
 
-        👋
+                Welcome,
+                {{ request.user.first_name|default:request.user.username }}
+                👋
 
-    </h2>
+            </h2>
 
-    <hr>
+            <p class="text-muted">
 
-    <h4>
+                AI Image Detection Dashboard
 
-        Dashboard is under development.
+            </p>
 
-    </h4>
+        </div>
+
+        <a href="{% url 'upload_image' %}" class="btn btn-primary">
+            <i class="fa-solid fa-upload me-2"></i>
+
+            Upload Image
+
+        </a>
+        <a href="{% url 'history' %}" class="btn btn-outline-primary">
+
+            View History
+
+        </a>
+    </div>
+
+    <!-- Statistics -->
+
+    <div class="row g-4">
+
+        <div class="col-md-3">
+
+            <div class="dashboard-card">
+
+                <h5>Images Uploaded</h5>
+
+                <h2>0</h2>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="dashboard-card">
+
+                <h5>AI Images</h5>
+
+                <h2>0</h2>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="dashboard-card">
+
+                <h5>Reports</h5>
+
+                <h2>0</h2>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="dashboard-card">
+
+                <h5>Today's Uploads</h5>
+
+                <h2>0</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Recent Analysis -->
+
+    <div class="card shadow-sm border-0 rounded-4 mt-5">
+
+        <div class="card-body">
+
+            <h4 class="mb-4">
+
+                Recent Analysis
+
+            </h4>
+
+            <div class="text-center py-5 text-muted">
+
+                <i class="fa-solid fa-image fa-3x mb-3"></i>
+
+                <h5>No analysis available.</h5>
+
+                <p>
+
+                    Upload your first image to begin AI detection.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
 
 </div>
 

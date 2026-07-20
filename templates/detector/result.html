@@ -1,0 +1,161 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="mb-4">
+
+        <h2 class="fw-bold">
+            Image Analysis Result
+        </h2>
+
+        <p class="text-muted">
+            VisionGuard AI Detection Analysis
+        </p>
+
+    </div>
+
+    <div class="row g-4">
+
+        <!-- Original Image -->
+
+        <div class="col-lg-6">
+
+            <div class="card shadow-sm border-0 rounded-4">
+
+                <div class="card-body">
+
+                    <h4 class="mb-3">
+                        Uploaded Image
+                    </h4>
+
+                    <img
+                        src="{{ result.uploaded_image.image.url }}"
+                        alt="Uploaded Image"
+                        class="img-fluid rounded">
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Detection Result -->
+
+        <div class="col-lg-6">
+
+            <div class="card shadow-sm border-0 rounded-4">
+
+                <div class="card-body p-4">
+
+                    <h4 class="mb-4">
+                        Detection Result
+                    </h4>
+
+                    <p>
+                        <strong>Prediction:</strong>
+
+                        {% if result.prediction == "AI" %}
+
+                            <span class="badge bg-danger">
+                                AI Generated
+                            </span>
+
+                        {% elif result.prediction == "REAL" %}
+
+                            <span class="badge bg-success">
+                                Real Image
+                            </span>
+
+                        {% else %}
+
+                            <span class="badge bg-warning text-dark">
+                                Pending Analysis
+                            </span>
+
+                        {% endif %}
+                    </p>
+
+                    <hr>
+
+                    <p>
+                        <strong>AI Confidence:</strong>
+                        {{ result.ai_confidence|floatformat:2 }}%
+                    </p>
+
+                    <p>
+                        <strong>Real Confidence:</strong>
+                        {{ result.real_confidence|floatformat:2 }}%
+                    </p>
+
+                    <p>
+                        <strong>Processing Time:</strong>
+                        {{ result.processing_time|floatformat:2 }} seconds
+                    </p>
+
+                    <p>
+                        <strong>Model:</strong>
+                        {{ result.model_version }}
+                    </p>
+
+                    <p>
+                        <strong>Analyzed On:</strong>
+                        {{ result.created_at }}
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Future Explainability Section -->
+
+    <div class="card shadow-sm border-0 rounded-4 mt-4">
+
+        <div class="card-body p-4">
+
+            <h4>
+                AI Manipulation Localization
+            </h4>
+
+            <p class="text-muted mb-0">
+
+                Heatmap and manipulated-region visualization
+                will appear here after AI model integration.
+
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="mt-4">
+
+        <a
+            href="{% url 'upload_image' %}"
+            class="btn btn-primary">
+
+            Analyze Another Image
+
+        </a>
+
+        <a
+            href="{% url 'history' %}"
+            class="btn btn-outline-primary ms-2">
+
+            View History
+
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}
